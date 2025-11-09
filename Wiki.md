@@ -48,9 +48,6 @@ Este proyecto ofrece una solución de bajo costo y alta eficiencia para detecci�
 **Relevantes**:
 - Detección temprana mejora respuesta ante emergencias, facilita toma de decisiones y permite monitoreo más allá de WLAN local.
 
-**Temporales**:
-- Prototipo funcional validado antes del 10 de noviembre de 2025.
-
 ---
 
 ### Requisitos del Sistema (ISO/IEC/IEEE 29148:2011)
@@ -98,9 +95,6 @@ Este proyecto ofrece una solución de bajo costo y alta eficiencia para detecci�
 
 **Restricciones Económicas**:
 - Bajo costo (~$30 USD/nodo).
-
-**Restricciones de Espacio**:
-- Sistema compacto (<15x15x10 cm).
 
 **Restricciones de Escalabilidad**:
 - Diseño modular para agregar sensores/nodos sin reestructuración.
@@ -454,7 +448,7 @@ Script Python multihilo con 3 funciones principales:
 
 4. **Plantillas JavaScript en Arduino**: Template literals (backticks) no funcionan en raw strings de Arduino. Solución: Concatenación tradicional de strings.
 
-5. **Conectividad WiFi Inestable**: ESP32 no conectaba a hotspot en banda 5GHz. Solución: Forzar hotspot a 2.4GHz.
+5. **Conectividad WiFi Inestable**: ESP32 no conectaba a hotspot en banda 5GHz. Solución: Forzar hotspot a 2.4GHz y actualizar drivers de la ESP32 en Arduino IDE.
 
 ### Trabajo Futuro
 
@@ -593,70 +587,3 @@ def analyze_with_ai():
         return ai_text
 ```
 
----
-
-### Anexo C: Tabla de Pines (Esquemático)
-
-| **Componente** | **Pin ESP32** | **Tipo** | **Notas** |
-|----------------|---------------|----------|-----------|
-| MPU6500 SDA    | GPIO 19       | I2C      | 100kHz, dirección 0x68 |
-| MPU6500 SCL    | GPIO 18       | I2C      | Pull-up interno |
-| Sensor Humedad | GPIO 32       | ADC      | ADC_11db, rango 0-3.3V |
-| Sensor Lluvia  | GPIO 15       | Digital  | INPUT_PULLUP, activo LOW |
-| LCD RS         | GPIO 27       | Digital  | Modo 4 bits |
-| LCD E          | GPIO 14       | Digital  | |
-| LCD D4         | GPIO 26       | Digital  | |
-| LCD D5         | GPIO 25       | Digital  | |
-| LCD D6         | GPIO 33       | Digital  | |
-| LCD D7         | GPIO 4        | Digital  | |
-| LED Indicador  | GPIO 23       | Digital  | Con resistencia 220Ω |
-| Buzzer         | GPIO 5        | Digital  | Piezoeléctrico activo |
-
----
-
-### Anexo D: Manual de Usuario
-
-**Instalación ESP32:**
-
-1. Instalar Arduino IDE y agregar soporte ESP32.
-2. Instalar librerías: `PubSubClient`, `MPU6500_WE`, `LiquidCrystal`.
-3. Configurar WiFi en líneas 30-31 de `Reto_3.ino`.
-4. Conectar sensores según tabla de pines (Anexo C).
-5. Subir código al ESP32.
-
-**Instalación Gateway (Raspberry Pi):**
-
-1. Instalar Mosquitto: `sudo apt install mosquitto mosquitto-clients -y`
-2. Instalar Python 3 y dependencias: `pip install paho-mqtt requests urllib3`
-3. Copiar `gateway_talud.py` a Raspberry Pi.
-4. Configurar token Ubidots en línea 32.
-5. Ejecutar: `python3 gateway_talud.py`
-
-**Acceso a Dashboards:**
-
-- **Local**: http://192.168.137.197 (en WLAN)
-- **Global**: https://industrial.ubidots.com (desde cualquier ubicación)
-
----
-
-### Anexo E: Video Demostrativo
-
-> **TODO**: Subir video a YouTube/Google Drive y agregar enlace aquí.
-
-**Link**: [Video Demostración - Sistema IoT Monitoreo Taludes](URL_DEL_VIDEO)
-
-**Contenido del video (10 min)**:
-1. Introducción al problema (deslizamientos Cundinamarca)
-2. Demostración hardware (sensores, ESP32, Raspberry Pi)
-3. Dashboard local funcionando
-4. Dashboard Ubidots con widgets
-5. Simulación de alerta (Score crítico)
-6. Control remoto de alarma desde Ubidots
-7. Módulo IA generando recomendación
-8. Conclusiones y trabajo futuro
-
----
-
-**Documentación generada por**: Santiago Urrego, Santiago Gutiérrez de Piñeres, David Medina  
-**Universidad de La Sabana** - Internet de las Cosas 2025-2  
-**Fecha**: Noviembre 2025
