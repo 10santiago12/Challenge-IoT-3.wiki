@@ -235,25 +235,21 @@ Script Python multihilo con 3 funciones principales:
 
 #### Diagrama de Bloques de Hardware
 
-![Diagrama Hardware](placeholder_hardware.png)
-
-> **TODO**: Insertar diagrama mostrando ESP32 conectado a MPU6500 (I2C), sensores humedad/lluvia (ADC/GPIO), LCD/LED/Buzzer, comunicación WiFi con Raspberry Pi, y conexión Internet de Raspberry Pi a Ubidots.
+<img width="839" height="526" alt="image" src="https://github.com/user-attachments/assets/2f0f4984-a468-4afc-817e-27ff0ecf8d07" />
 
 ---
 
 #### Diagrama de Bloques de Software
 
-![Diagrama Software](placeholder_software.png)
+<img width="781" height="662" alt="image" src="https://github.com/user-attachments/assets/ca90f4ad-2870-4119-a759-252ed3352710" />
 
-> **TODO**: Insertar diagrama con 6 tareas FreeRTOS en ESP32 (humidityTask, rainTask, imuTask, scoreTask, actuatorsTask, mqttTask), servidor web embebido, Gateway Python con hilos (MQTT local, SQLite, Ubidots, IA), y flujo de datos.
 
 ---
 
 #### Diagrama de Secuencia (UML)
 
-![Diagrama Secuencia](placeholder_sequence.png)
+<img width="2045" height="767" alt="image" src="https://github.com/user-attachments/assets/bf24fe3d-e178-4aa1-ab98-216b926352ae" />
 
-> **TODO**: Insertar diagrama de secuencia mostrando flujo: Sensor → ESP32 → MQTT local → Raspberry Pi → SQLite → MQTT cloud → Ubidots. También flujo inverso: Ubidots → Raspberry Pi → MQTT local → ESP32 (control alarma).
 
 ---
 
