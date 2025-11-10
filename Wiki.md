@@ -364,16 +364,8 @@ Script Python multihilo con 3 funciones principales:
 
 ### Monitor Serial
 
-![Monitor Serial](placeholder_serial.png)
+<img width="716" height="312" alt="image" src="https://github.com/user-attachments/assets/79e3e3e8-d82d-4fc6-841d-6c45c3fecee4" />
 
-> **TODO**: Insertar captura del Monitor Serial mostrando:
-> ```
-> [WiFi] Conectado! IP: 192.168.137.197
-> [MQTT] Conectado al broker
-> [IMU] OK
-> [SCORE] H=2% rainRaw=0 conf=0 RMS=0.037 Pk=0.042 Score=0.32 Lvl=0 Pitch=3.0 Roll=174.8
-> [MQTT] Datos enviados: Score=0.32, Nivel=0
-> ```
 
 ---
 
