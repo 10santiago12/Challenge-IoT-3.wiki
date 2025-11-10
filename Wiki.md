@@ -318,6 +318,9 @@ Script Python multihilo con 3 funciones principales:
 
 <img width="1728" height="993" alt="image" src="https://github.com/user-attachments/assets/25b31467-ba82-49cf-815a-3b86acf18a71" />
 
+<img width="1458" height="529" alt="image" src="https://github.com/user-attachments/assets/46823dd8-38ea-49b9-ae6a-299880e23bdd" />
+
+
 
 **Características**:
 - Accesible desde cualquier ubicación con Internet
