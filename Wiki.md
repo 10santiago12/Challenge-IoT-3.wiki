@@ -486,7 +486,8 @@ Script Python multihilo con 3 funciones principales:
 
 ### Anexo A: Código Fuente ESP32 (Reto_3.ino)
 
-> [Ver archivo completo en repositorio: Reto_3/Reto_3.ino](https://github.com/10santiago12/Challenge-IoT-3/blob/main/Reto_3.ino)
+> Ver archivo completo en repositorio: 
+<a href="https://github.com/10santiago12/Challenge-IoT-3/blob/main/Reto_3.ino" target="_blank">Reto_3/Reto_3.ino</a>
 
 **Fragmento clave - Algoritmo de Fusión:**
 
@@ -530,7 +531,7 @@ void scoreTask(void *pvParameters) {
 ### Anexo B: Código Fuente Gateway (gateway_talud.py)
 
 > Ver archivo completo en repositorio: 
-<a href="https://github.com/10santiago12/Challenge-IoT-3/blob/main/Reto_3.ino" target="_blank">Reto_3/Reto_3.ino</a>
+<a href="https://github.com/10santiago12/Challenge-IoT-3/blob/main/gateway_talud.py" target="_blank">gateway_talud.py</a>
 
 **Fragmento clave - Análisis con IA:**
 
