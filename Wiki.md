@@ -60,8 +60,8 @@ Este proyecto ofrece una solución de bajo costo y alta eficiencia para detecci�
 - Enviar datos vía MQTT a Raspberry Pi (Gateway).
 - Almacenar datos en SQLite (Raspberry Pi).
 - Retransmitir datos a Ubidots vía MQTT.
-- Permitir desactivación remota de alarmas desde web/Ubidots.
-- Integrar IA (Gemini API) para recomendaciones cada 15 min.
+- Permitir desactivación remota de alarmas desde web.
+- Integrar IA (Gemini API) para recomendaciones cada 5 min.
 
 **Requisitos No Funcionales**:
 
@@ -160,7 +160,7 @@ else                     level = 0;  // NORMAL
 
 **Gateway IoT (Raspberry Pi)**:
 
-Script Python multihilo con 3 funciones principales:
+Script Python multihilo con 4 funciones principales:
 
 1. **Suscripción MQTT Local**: Topic `talud/sensors` desde ESP32.
 2. **Almacenamiento SQLite**: Insertar cada mensaje en tabla `sensor_data` (10 columnas + timestamp).
@@ -254,21 +254,6 @@ Script Python multihilo con 3 funciones principales:
 
 ---
 
-#### Esquemático de Conexiones
-
-| **Componente** | **Pin ESP32** | **Notas** |
-|----------------|---------------|-----------|
-| MPU6500 SDA    | GPIO 19       | I2C 100kHz, dirección 0x68 |
-| MPU6500 SCL    | GPIO 18       | I2C |
-| Sensor Humedad | GPIO 32       | ADC, atenuación 11db |
-| Sensor Lluvia  | GPIO 15       | INPUT_PULLUP, activo LOW |
-| LCD RS         | GPIO 27       | Modo 4 bits |
-| LCD E          | GPIO 14       | |
-| LCD D4-D7      | 26,25,33,4    | |
-| LED            | GPIO 23       | Con resistencia 220Ω |
-| Buzzer         | GPIO 5        | Piezoeléctrico |
-
----
 
 ## Configuración Experimental y Resultados
 
@@ -348,7 +333,7 @@ Script Python multihilo con 3 funciones principales:
 - Vibración RMS: 0.15g, Pico: 0.25g → Sv = 0.85
 - Humedad: 85% → Sh = 0.85
 - Lluvia confirmada → Sr = 1.0
-- Score total: 0.4×0.85 + 0.35×0.85 + 0.25×1.0 = **0.89** → Nivel 2 (PELIGRO) ✅
+- Score total: 0.4×0.85 + 0.35×0.85 + 0.25×1.0 = **0.89** → Nivel 2 (PELIGRO) 
 
 **Prueba 5: Módulo IA**
 - Análisis ejecutado cada 15 min
@@ -384,7 +369,7 @@ Script Python multihilo con 3 funciones principales:
 2. **Arquitectura Multi-Hilo**: 6 tareas FreeRTOS ejecutan sin bloqueos, cumpliendo requisito de ISR/hilos.
 3. **Doble Tablero Funcional**: Dashboard local (ESP32) y global (Ubidots) operan correctamente con latencias <3s.
 4. **Persistencia de Datos**: SQLite almacena historial sin pérdida, permitiendo análisis retrospectivo.
-5. **Módulo IA Operativo**: Gemini API genera recomendaciones coherentes cada 15 min.
+5. **Módulo IA Operativo**: Gemini API genera recomendaciones coherentes cada 5 min.
 6. **Operación Autónoma**: ESP32 mantiene alertas locales aunque falle conexión con Gateway.
 
 ### Debilidades
@@ -393,7 +378,7 @@ Script Python multihilo con 3 funciones principales:
 2. **Dependencia de WiFi**: Sistema requiere WLAN activa para comunicación ESP32-Gateway (mejorable con LoRa).
 3. **Consumo Energético**: ESP32 en modo activo continuo (~250mA) limita operación con baterías.
 4. **Seguridad**: Servidor web sin autenticación, MQTT sin TLS (solo para prototipo).
-5. **Cuota IA Limitada**: Plan gratuito de Gemini restringe frecuencia de análisis (<15 requests/día).
+5. **Cuota IA Limitada**: Plan gratuito de Gemini restringe frecuencia de análisis (<200 requests/día).
 6. **Historial ESP32 Limitado**: Solo 60 muestras en RAM (limitación de memoria).
 
 ### Propuestas de Mejora
@@ -427,7 +412,7 @@ Script Python multihilo con 3 funciones principales:
 
 2. **Problemas SSL en Raspberry Pi**: Fecha incorrecta del sistema causaba fallas de certificado. Solución: Custom TLSAdapter con `verify=False`.
 
-3. **Compatibilidad Modelo Gemini**: Versiones `gemini-pro` y `gemini-1.5-flash` daban error 404. Solución: Usar `gemini-2.0-flash-exp` con endpoint `v1beta`.
+3. **Compatibilidad Modelo Gemini**: Versiones `gemini-pro` y `gemini-1.5-flash` daban error 404. Solución: Usar `gemini-2.0-flash` con endpoint `v1`.
 
 4. **Plantillas JavaScript en Arduino**: Template literals (backticks) no funcionan en raw strings de Arduino. Solución: Concatenación tradicional de strings.
 
