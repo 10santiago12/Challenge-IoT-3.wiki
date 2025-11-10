@@ -371,9 +371,8 @@ Script Python multihilo con 3 funciones principales:
 
 ### Base de Datos SQLite
 
-![SQLite](placeholder_sqlite.png)
+<img width="1280" height="222" alt="image" src="https://github.com/user-attachments/assets/3ad97fcd-8a45-49c2-941c-f1cbcc7a7d1f" />
 
-> **TODO**: Insertar captura de consulta SQL mostrando tabla `sensor_data` con registros almacenados (timestamp, humidity, rain_confirmed, vibration_rms, vibration_peak, pitch, roll, risk_score, alert_level).
 
 ---
 
