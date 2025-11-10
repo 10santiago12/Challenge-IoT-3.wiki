@@ -300,9 +300,8 @@ Script Python multihilo con 3 funciones principales:
 
 ### Dashboard Local (ESP32)
 
-![Dashboard ESP32](placeholder_dashboard_esp32.png)
+<img width="1280" height="666" alt="image" src="https://github.com/user-attachments/assets/9a25a2cc-72c5-4488-841e-83642857ecf9" />
 
-> **TODO**: Insertar captura del servidor web embebido mostrando KPIs (Humedad %, Lluvia SI/NO, Vibración RMS, Pico, Score, Pitch, Roll) y botón "Silenciar alarmas".
 
 **Características**:
 - Accesible en http://192.168.137.197
