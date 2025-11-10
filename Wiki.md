@@ -314,17 +314,10 @@ Script Python multihilo con 3 funciones principales:
 
 ### Dashboard Global (Ubidots)
 
-![Dashboard Ubidots](placeholder_dashboard_ubidots.png)
+<img width="1728" height="993" alt="image" src="https://github.com/user-attachments/assets/b03b8f42-0314-47e5-93cb-b7cc5bd108a1" />
 
-> **TODO**: Insertar captura del dashboard Ubidots mostrando 8 widgets:
-> 1. LED Indicator (alert_level)
-> 2. Gauge (risk_score)
-> 3. Line Chart (humidity + rain_confirmed)
-> 4. Line Chart (vibration_rms + vibration_peak)
-> 5. Metric (pitch)
-> 6. Metric (roll)
-> 7. Metric (alert_level)
-> 8. Values Table (ai_recommendation)
+<img width="1728" height="993" alt="image" src="https://github.com/user-attachments/assets/25b31467-ba82-49cf-815a-3b86acf18a71" />
+
 
 **Características**:
 - Accesible desde cualquier ubicación con Internet
