@@ -248,7 +248,8 @@ Script Python multihilo con 3 funciones principales:
 
 #### Diagrama de Secuencia (UML)
 
-<img width="2045" height="767" alt="image" src="https://github.com/user-attachments/assets/bf24fe3d-e178-4aa1-ab98-216b926352ae" />
+<img width="2045" height="767" alt="image" src="https://github.com/user-attachments/assets/7495408b-9eb8-4590-bbf1-114fbfaa9628" />
+
 
 
 ---
