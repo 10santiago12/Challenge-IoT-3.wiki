@@ -113,7 +113,7 @@ Este proyecto ofrece una solución de bajo costo y alta eficiencia para detecci�
 
 **Actuadores**:
 
-- **LED (GPIO 23)**: Indicador visual (apagado=Normal, amarillo parpadeante=Precaución, rojo rápido=Peligro).
+- **LED (GPIO 23)**: Indicador visual de color azul (indica precaución)
 - **Buzzer (GPIO 5)**: Alarma sonora con tono variable según nivel.
 - **LCD 16x2 (Pines RS=27, E=14, D4-D7=26,25,33,4)**: Muestra métricas en tiempo real con rotación de 3 pantallas cada 3s.
 
@@ -165,7 +165,7 @@ Script Python multihilo con 4 funciones principales:
 1. **Suscripción MQTT Local**: Topic `talud/sensors` desde ESP32.
 2. **Almacenamiento SQLite**: Insertar cada mensaje en tabla `sensor_data` (10 columnas + timestamp).
 3. **Publicación Ubidots**: 9 variables individuales + 1 variable IA via MQTT.
-4. **Análisis IA**: Cada 900s (15 min), consulta últimos 60 registros de SQLite, envía a Gemini API, publica recomendación en Ubidots.
+4. **Análisis IA**: Cada 300s (5 min), consulta últimos 60 registros de SQLite, envía a Gemini API, publica recomendación en Ubidots.
 
 **Módulo de IA (Gemini 2.0 Flash Exp)**:
 
